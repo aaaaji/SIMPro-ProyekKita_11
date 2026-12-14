@@ -1,0 +1,28 @@
+# Python & Odoo Cache
+*.pyc
+*.pyo
+__pycache__/
+*.egg-info/
+
+# Environment & Secrets
+.env
+.env.*
+*.local
+
+# Logs & Temporary Files
+*.log
+*.tmp
+*.swp
+*.swo
+*~
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Docker & Database Dumps
+*.sql
+*.dump
+*.bak

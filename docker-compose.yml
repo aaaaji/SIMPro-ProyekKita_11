@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:15
+    container_name: simpro_database
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo_local_only
+    volumes:
+      - simpro-db-data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  odoo:
+    image: odoo:19.0
+    container_name: simpro_odoo
+    depends_on:
+      - db
+    ports:
+      - "8069:8069"
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: odoo_local_only
+    volumes:
+      - simpro-web-data:/var/lib/odoo
+      - ./addons:/mnt/extra-addons
+    restart: unless-stopped
+
+volumes:
+  simpro-db-data:
+  simpro-web-data:
+
